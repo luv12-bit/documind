@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.aurora-blob-1 {
+  width: 42rem;
+  height: 42rem;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle at 30% 30%, #6366f1, transparent 70%);
+  animation: drift1 22s ease-in-out infinite;
+}
+
+.aurora-blob-2 {
+  width: 36rem;
+  height: 36rem;
+  bottom: -15%;
+  right: -5%;
+  background: radial-gradient(circle at 60% 60%, #a855f7, transparent 70%);
+  animation: drift2 26s ease-in-out infinite;
+}
+
+.aurora-blob-3 {
+  width: 30rem;
+  height: 30rem;
+  top: 30%;
+  right: 20%;
+  background: radial-gradient(circle at 50% 50%, #ec4899, transparent 70%);
+  opacity: 0.35;
+  animation: drift3 30s ease-in-out infinite;
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6%, 8%) scale(1.1); }
+}
+
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8%, -6%) scale(1.15); }
+}
+
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10%, 10%) scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none;
+  }
+}
+/* Slim, theme-aware scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
+.dark * {
+  scrollbar-color: rgb(71 85 105 / 0.7) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 0.5);
+  border-radius: 9999px;
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: rgb(71 85 105 / 0.7);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.8);
+}
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.9);
+}
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Landing / auth chat preview */
+@keyframes chatPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.chat-pop {
+  animation: chatPop 0.4s ease-out both;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #a5b4fc;
+  animation: typingBounce 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-pop,
+  .typing-dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+langchain
+langchain-openai
+langchain-text-splitters
+langgraph
+psycopg[binary]
+psycopg_pool
+pgvector
+numpy
+pyjwt
+pypdf
+httpx
