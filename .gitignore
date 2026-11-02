@@ -27,3 +27,17 @@ Thumbs.db
 # Local scratch files
 secret.txt
 notes.txt
+
+# More secrets / local-only files
+.env*.local
+secrets.*
+credentials*.json
+*.pem
+*.key
+*.p12
+service-account*.json
+
+# Python virtualenvs (machine-specific)
+myenv/
+env/
+.python-version
